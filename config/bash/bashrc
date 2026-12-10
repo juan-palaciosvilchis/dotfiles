@@ -40,7 +40,7 @@ alias la='ls -A'
 alias l='ls -CF'
 
 # prompt
-PS1='\u@\h:\w\$ '
+PS1='\[\e[01;32m\]\u@\h\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ '
 
 # completion (skipped if /etc/bashrc already loaded it)
 if [[ -z ${BASH_COMPLETION_VERSINFO-} ]]; then
