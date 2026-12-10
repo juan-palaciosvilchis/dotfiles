@@ -75,7 +75,7 @@ tools:
     manager: script
     version: latest
     source: ~/Downloads/efinity-*.tar.bz2
-    bin: [launch/efinity]
+    bin: [bin/efinity]
     enabled: true
 
   # efinity runtime: java and the xcb cursor library

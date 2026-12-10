@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# efinity: unpack the downloaded tarball, add usb cable rules, write a launcher
+# efinity: unpack the downloaded tarball, add usb cable rules, write a runner
 set -euo pipefail
 
 if [[ -z $TOOL_SOURCE ]]; then
@@ -23,11 +23,11 @@ if [[ -x $TOOL_PREFIX/bin/install_usb_driver.sh ]]; then
   sudo udevadm trigger
 fi
 
-# # efinity needs its setup.sh environment, so launch it through a wrapper
-# mkdir -p "$TOOL_PREFIX/launch"
-# cat > "$TOOL_PREFIX/launch/efinity" <<LAUNCH
+# # efinity needs its setup.sh environment, so run it through a wrapper
+# mkdir -p "$TOOL_PREFIX/bin"
+# cat > "$TOOL_PREFIX/bin/efinity" <<bin
 # #!/usr/bin/env bash
 # source "$TOOL_PREFIX/bin/setup.sh"
 # exec "$TOOL_PREFIX/bin/efinity" "\$@"
-# LAUNCH
-# chmod 755 "$TOOL_PREFIX/launch/efinity"
+# bin
+# chmod 755 "$TOOL_PREFIX/bin/efinity"
