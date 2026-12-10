@@ -1,0 +1,58 @@
+# ~/.bashrc for ubuntu and fedora
+
+# system defaults (fedora)
+[[ -r /etc/bashrc ]] && source /etc/bashrc
+
+# path: uv and uv tools
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+# drop-in snippets (fedora convention)
+if [[ -d $HOME/.bashrc.d ]]; then
+  for rc in "$HOME"/.bashrc.d/*; do
+    [[ -f $rc ]] && source "$rc"
+  done
+  unset rc
+fi
+
+# stop here for non-interactive shells
+case $- in *i*) ;; *) return ;; esac
+
+export EDITOR=nvim VISUAL=nvim
+
+# history
+HISTCONTROL=ignoreboth
+HISTSIZE=2000
+HISTFILESIZE=4000
+shopt -s histappend checkwinsize
+
+# colors and aliases
+if [[ -x /usr/bin/dircolors ]]; then
+  if [[ -r "$HOME/.dircolors" ]]; then
+    eval "$(dircolors -b "$HOME/.dircolors")"
+  else
+    eval "$(dircolors -b)"
+  fi
+  alias ls='ls --color=auto'
+  alias grep='grep --color=auto'
+fi
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+# prompt
+PS1='\u@\h:\w\$ '
+
+# completion (skipped if /etc/bashrc already loaded it)
+if [[ -z ${BASH_COMPLETION_VERSINFO-} ]]; then
+  if [[ -r /usr/share/bash-completion/bash_completion ]]; then
+    source /usr/share/bash-completion/bash_completion
+  elif [[ -r /etc/bash_completion ]]; then
+    source /etc/bash_completion
+  fi
+fi
+
+# per-machine overrides
+for config in "$HOME/.exports.sh" "$HOME/.bash_aliases"; do
+  [[ -f "$config" ]] && source "$config"
+done
+unset config

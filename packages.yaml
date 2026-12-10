@@ -1,0 +1,130 @@
+schema: 1
+
+system:
+  git:
+    manager: distro
+    package: git
+    enabled: true
+
+  svn:
+    manager: distro
+    package: subversion
+    enabled: true
+
+  tmux:
+    manager: distro
+    package: tmux
+    enabled: true
+
+  neovim:
+    manager: distro
+    package: neovim
+    enabled: true
+
+  curl:
+    manager: distro
+    package: curl
+    enabled: true
+
+  unzip:
+    manager: distro
+    package: unzip
+    enabled: true
+
+  ripgrep:
+    manager: distro
+    package: ripgrep
+    enabled: true
+
+  fd:
+    manager: distro
+    package: fd-find
+    enabled: true
+
+  bash-completion:
+    manager: distro
+    package: bash-completion
+    enabled: true
+
+  wl-clipboard:
+    manager: distro
+    package: wl-clipboard
+    enabled: true
+
+  # c compiler for nvim-treesitter parsers
+  gcc:
+    manager: distro
+    package: gcc
+    enabled: true
+
+tools:
+  # script: scripts/<name>.sh installs into ~/.local/opt/<name>/<version>,
+  # then each bin path is linked into ~/.local/bin
+  opencode:
+    manager: script
+    version: latest
+    bin: [bin/opencode]
+    enabled: true
+
+  efinity:
+    manager: script
+    version: latest
+    source: ~/Downloads/efinity-*.tar.bz2
+    bin: [launch/efinity]
+    enabled: true
+
+  # efinity runtime: java and the xcb cursor library
+  java:
+    manager: distro
+    package:
+      ubuntu: default-jre
+      fedora: java-latest-openjdk
+    enabled: true
+
+  xcb-cursor:
+    manager: distro
+    package:
+      ubuntu: libxcb-cursor0
+      fedora: xcb-util-cursor
+    enabled: true
+
+language:
+  python:
+    ruff:
+      manager: uv
+      version: latest
+      enabled: true
+
+    basedpyright:
+      manager: uv
+      version: latest
+      enabled: true
+
+  vhdl:
+    vhdl_ls:
+      manager: script
+      version: latest
+      bin: [bin/vhdl_ls]
+      enabled: true
+
+# source: relative to config/, target: under $HOME
+dotfiles:
+  bash:
+    source: bash/bashrc
+    target: ~/.bashrc
+    enabled: true
+
+  git:
+    source: git/gitconfig
+    target: ~/.gitconfig
+    enabled: true
+
+  tmux:
+    source: tmux/tmux.conf
+    target: ~/.tmux.conf
+    enabled: true
+
+  neovim:
+    source: nvim
+    target: ~/.config/nvim
+    enabled: true
