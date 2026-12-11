@@ -1,0 +1,63 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "plan",
+  "formatter": true,
+
+  // Soft rules: prompts and convenience. A repo config can override these.
+  // Last match wins: broad rules first, exceptions after.
+  "permissions": [
+    { "action": "shell", "resource": "*",            "effect": "ask" },
+    { "action": "shell", "resource": "ls *",         "effect": "allow" },
+    { "action": "shell", "resource": "rg *",         "effect": "allow" },
+    { "action": "shell", "resource": "fd *",         "effect": "allow" },
+    { "action": "shell", "resource": "make *",       "effect": "allow" },
+    { "action": "shell", "resource": "nvc *",        "effect": "allow" },
+    { "action": "shell", "resource": "uv *",         "effect": "allow" },
+
+    { "action": "shell", "resource": "git *",        "effect": "ask" },
+    { "action": "shell", "resource": "git diff *",   "effect": "allow" },
+    { "action": "shell", "resource": "git log *",    "effect": "allow" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+
+    { "action": "shell", "resource": "svn *",        "effect": "ask" },
+    { "action": "shell", "resource": "svn status *", "effect": "allow" },
+    { "action": "shell", "resource": "svn st *",     "effect": "allow" },
+    { "action": "shell", "resource": "svn diff *",   "effect": "allow" },
+    { "action": "shell", "resource": "svn di *",     "effect": "allow" },
+    { "action": "shell", "resource": "svn log *",    "effect": "allow" },
+    { "action": "shell", "resource": "svn info *",   "effect": "allow" },
+    { "action": "shell", "resource": "svn blame *",  "effect": "allow" },
+    { "action": "shell", "resource": "svn cat *",    "effect": "allow" },
+    { "action": "shell", "resource": "svn list *",   "effect": "allow" },
+    { "action": "shell", "resource": "svn ls *",     "effect": "allow" },
+
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "grep",               "resource": "*", "effect": "ask" }
+  ],
+
+  // Hard rules: never prompt, override "Allow always", and a project
+  // config cannot lift them. Invalid statements are dropped with only a
+  // log warning, so check the log after editing.
+  "policies": [
+    { "action": "tool.use", "resource": "shell:git commit *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git push *",   "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:svn commit *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:svn ci *",     "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:svn lock *",   "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:svn unlock *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:svn import *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:svn revert *", "effect": "deny" },
+
+    { "action": "tool.use", "resource": "read:*/.ssh/*",        "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.subversion/*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.gnupg/*",      "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.lic",           "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.env",           "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.env.*",         "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.env.example",   "effect": "allow" },
+    { "action": "tool.use", "resource": "edit:*.env",           "effect": "deny" }
+  ],
+
+  "tool_output": { "max_lines": 600, "max_bytes": 24000 },
+  "compaction": { "auto": true, "buffer": 12000 }
+}

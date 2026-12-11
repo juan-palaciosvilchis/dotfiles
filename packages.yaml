@@ -133,3 +133,9 @@ dotfiles:
     source: nvim
     target: ~/.config/nvim
     enabled: true
+
+  # file link, not the folder: opencode writes its own files into ~/.config/opencode
+  opencode:
+    source: opencode/opencode.jsonc
+    target: ~/.config/opencode/opencode.jsonc
+    enabled: true
